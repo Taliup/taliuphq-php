@@ -13,7 +13,7 @@ use Taliup\Sdk\Exceptions\ApiException;
  * Set the following environment variables before running:
  * - TALIUP_MERCHANT_SITE_ID
  * - TALIUP_MERCHANT_SECRET_KEY
- * - TALIUP_BASE_URL (optional, defaults to production URL)
+ * - TALIUP_BASE_URL (required; must point at a non-production HQ, e.g. testing)
  */
 class HostedPaymentsIntegrationTest extends TestCase
 {
@@ -33,14 +33,20 @@ class HostedPaymentsIntegrationTest extends TestCase
             );
         }
 
+        // Never run against production HQ: require an explicit, non-production base URL.
+        $host = $baseUrl ? parse_url($baseUrl, PHP_URL_HOST) : null;
+        if (!$host || in_array(strtolower($host), ['taliuphq.com', 'www.taliuphq.com'], true)) {
+            $this->markTestSkipped(
+                'Integration tests require TALIUP_BASE_URL set to a non-production HQ host.'
+            );
+        }
+
         $config = [
             'merchant_site_id' => $merchantSiteId,
             'merchant_secret_key' => $merchantSecretKey,
         ];
 
-        if ($baseUrl) {
-            $config['base_url'] = $baseUrl;
-        }
+        $config['base_url'] = $baseUrl;
 
         $this->client = new Client($config);
     }

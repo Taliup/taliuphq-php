@@ -45,7 +45,7 @@ jobs:
       run: ./vendor/bin/phpunit --testsuite Unit
     
     - name: Run integration tests
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
       env:
         TALIUP_MERCHANT_SITE_ID: ${{ secrets.TALIUP_MERCHANT_SITE_ID }}
         TALIUP_MERCHANT_SECRET_KEY: ${{ secrets.TALIUP_MERCHANT_SECRET_KEY }}
