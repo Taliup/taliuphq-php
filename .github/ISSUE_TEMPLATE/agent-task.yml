@@ -76,6 +76,17 @@ body:
       required: false
 
   - type: textarea
+    id: design
+    attributes:
+      label: Design reference
+      description: For UI changes, the screen design or archetype this follows (see design/README.md in taliup-agents). Write "not designed yet" if there is none; the agent will apply tokens only and flag layout questions. Leave empty for non-UI work.
+      placeholder: |
+        Taliup POS Orders (landscape, pattern C master-detail)
+        HQ web archetype A (data table)
+    validations:
+      required: false
+
+  - type: textarea
     id: out-of-scope
     attributes:
       label: Out of scope
