@@ -7,7 +7,6 @@ Closes #
 - [ ] Screenshots for UI changes
 
 ## Risk
-- [ ] Touches billing, auth, migrations, payments or POS → CODEOWNER review requested
 - [ ] Migration is reversible and safe on large tables
 - [ ] No secrets, credentials or personal data added
 
