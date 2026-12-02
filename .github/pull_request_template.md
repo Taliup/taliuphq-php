@@ -4,7 +4,7 @@ Closes #
 ## How I verified it
 - [ ] Tests added/updated and passing
 - [ ] Lint / static analysis passing (Pint, Larastan, etc.)
-- [ ] Screenshots for UI changes
+- [ ] Screenshots for UI changes, compared against the design reference (light and dark where supported; portrait and landscape on POS)
 
 ## Risk
 - [ ] Migration is reversible and safe on large tables
